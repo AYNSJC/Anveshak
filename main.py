@@ -48,6 +48,6 @@ with open("intermediate.py", "w") as f:
     f.writelines(lines)
 
 subprocess.run(["python3", "intermediate.py"])
-subprocess.run(["del /q", "intermediate.py"])
+subprocess.run(["del", "/q", "intermediate.py"], shell=True, check=True)
 
 print("Excution finished...")
