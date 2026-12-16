@@ -36,13 +36,13 @@ for i in range(len(editlines) - 1, -1, -1):
 
     val = " " * max(indentation, indentationnext)
 
-    val += f'print("Value of variable at line {str(editlines[i])}. is ", {nameOfVariable}) \n'
+    val += f'print("Value of variable at line {str(editlines[i] + i + 1)}. is ", {nameOfVariable}) \n'  # +i {new print line added} + 1 {index starts at 0 not 1, to accomodate that}
 
     lines.insert(editlines[i], val)
 
 for i in range(len(lines)):
     if lines[i].endswith("#####"):
-        lines[i] = "#"
+        lines[i] = "# \n"
 
 with open("intermediate.py", "w") as f:
     f.writelines(lines)
